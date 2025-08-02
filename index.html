@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Effects List with Explanations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #2a7d2e;
+        }
+        #search {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #2a7d2e;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #e0e0e0;
+        }
+        .positive { color: #2a7d2e; }
+        .negative { color: #a83232; }
+        .neutral { color: #666; }
+        .details {
+            display: none;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-left: 4px solid #2a7d2e;
+        }
+        .toggle-btn {
+            cursor: pointer;
+            color: #2a7d2e;
+            text-decoration: underline;
+        }
+        .toggle-btn:hover {
+            color: #1a5d1e;
+        }
+        @media (max-width: 600px) {
+            th, td {
+                font-size: 14px;
+                padding: 8px;
+            }
+            .details {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Minecraft Effects List with Explanations</h1>
+    <input type="text" id="search" placeholder="Search effects..." onkeyup="searchTable()">
+    <table id="effectsTable">
+        <thead>
+            <tr>
+                <th>Display Name</th>
+                <th>Command ID</th>
+                <th>Type</th>
+                <th>ID (J.E.)</th>
+                <th>ID (B.E.)</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Speed</td><td>speed</td><td class="positive">Positive</td><td>1</td><td>1</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Increases movement speed by 20% per level.</p>
+                        <p><strong>Sources:</strong> Potion of Swiftness, Beacon, Sprinting.</p>
+                        <p><strong>Mechanics:</strong> Affects walking, sprinting, and swimming speed. Higher levels stack additively (e.g., level 2 = 40% increase).</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:speed 30 1</code> (30 seconds, level 1).</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Slowness</td><td>slowness</td><td class="negative">Negative</td><td>2</td><td>2</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Decreases movement speed by 15% per level.</p>
+                        <p><strong>Sources:</strong> Potion of Slowness, Stray arrows, Turtle Master potion.</p>
+                        <p><strong>Mechanics:</strong> Affects all movement types. Higher levels stack (e.g., level 2 = 30% decrease).</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:slowness 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Haste</td><td>haste</td><td class="positive">Positive</td><td>3</td><td>3</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Increases mining and attack speed by 10% per level.</p>
+                        <p><strong>Sources:</strong> Beacon.</p>
+                        <p><strong>Mechanics:</strong> Reduces block-breaking time. Level 2 = 20% faster.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:haste 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Mining Fatigue</td><td>mining_fatigue</td><td class="negative">Negative</td><td>4</td><td>4</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Decreases mining and attack speed significantly.</p>
+                        <p><strong>Sources:</strong> Elder Guardian.</p>
+                        <p><strong>Mechanics:</strong> Level 1 slows mining by 70%, level 3 makes it nearly impossible.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:mining_fatigue 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Strength</td><td>strength</td><td class="positive">Positive</td><td>5</td><td>5</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Increases melee damage by 3 hearts per level.</p>
+                        <p><strong>Sources:</strong> Potion of Strength, Beacon.</p>
+                        <p><strong>Mechanics:</strong> Adds flat damage to melee attacks. Level 2 = 6 hearts.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:strength 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Instant Health</td><td>instant_health</td><td class="positive">Positive</td><td>6</td><td>6</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Instantly heals 2 hearts per level.</p>
+                        <p><strong>Sources:</strong> Potion of Healing.</p>
+                        <p><strong>Mechanics:</strong> Non-stacking, instant effect. Harms undead mobs.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:instant_health 1 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Instant Damage</td><td>instant_damage</td><td class="negative">Negative</td><td>7</td><td>7</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Deals 3 hearts of damage per level instantly.</p>
+                        <p><strong>Sources:</strong> Potion of Harming.</p>
+                        <p><strong>Mechanics:</strong> Harms living mobs, heals undead. Non-stacking.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:instant_damage 1 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Jump Boost</td><td>jump_boost</td><td class="positive">Positive</td><td>8</td><td>8</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Increases jump height and reduces fall damage.</p>
+                        <p><strong>Sources:</strong> Potion of Leaping, Beacon.</p>
+                        <p><strong>Mechanics:</strong> Level 1 allows 1.5-block jumps, level 2 allows 2 blocks.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:jump_boost 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Nausea</td><td>nausea</td><td class="negative">Negative</td><td>9</td><td>9</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Causes screen distortion and wobbling.</p>
+                        <p><strong>Sources:</strong> Pufferfish consumption.</p>
+                        <p><strong>Mechanics:</strong> Visual effect only, no gameplay impact.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:nausea 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Regeneration</td><td>regeneration</td><td class="positive">Positive</td><td>10</td><td>10</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Restores health over time (0.5 hearts every 50 ticks at level 1).</p>
+                        <p><strong>Sources:</strong> Potion of Regeneration, Beacon, Golden Apple.</p>
+                        <p><strong>Mechanics:</strong> Faster healing at higher levels (e.g., level 2 = every 25 ticks).</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:regeneration 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Resistance</td><td>resistance</td><td class="positive">Positive</td><td>11</td><td>11</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Reduces incoming damage by 20% per level.</p>
+                        <p><strong>Sources:</strong> Potion of the Turtle Master, Beacon, Enchanted Golden Apple.</p>
+                        <p><strong>Mechanics:</strong> Caps at 100% reduction at level 5.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:resistance 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Fire Resistance</td><td>fire_resistance</td><td class="positive">Positive</td><td>12</td><td>12</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Grants immunity to fire and lava damage.</p>
+                        <p><strong>Sources:</strong> Potion of Fire Resistance, Enchanted Golden Apple.</p>
+                        <p><strong>Mechanics:</strong> Prevents burning and lava damage. No level scaling.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:fire_resistance 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Water Breathing</td><td>water_breathing</td><td class="positive">Positive</td><td>13</td><td>13</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Prevents drowning and allows underwater breathing.</p>
+                        <p><strong>Sources:</strong> Potion of Water Breathing, Turtle Helmet.</p>
+                        <p><strong>Mechanics:</strong> Resets oxygen bar. No level scaling.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:water_breathing 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Invisibility</td><td>invisibility</td><td class="positive">Positive</td><td>14</td><td>14</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Makes the player invisible to mobs and players.</p>
+                        <p><strong>Sources:</strong> Potion of Invisibility.</p>
+                        <p><strong>Mechanics:</strong> Armor and held items remain visible. Mobs ignore unless attacked.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:invisibility 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Blindness</td><td>blindness</td><td class="negative">Negative</td><td>15</td><td>15</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Impairs vision and prevents sprinting/jumping.</p>
+                        <p><strong>Sources:</strong> Suspicious Stew (Lily of the Valley).</p>
+                        <p><strong>Mechanics:</strong> Creates a fog effect, reducing visibility to 5 blocks.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:blindness 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Night Vision</td><td>night_vision</td><td class="positive">Positive</td><td>16</td><td>16</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Improves visibility in darkness and underwater.</p>
+                        <p><strong>Sources:</strong> Potion of Night Vision.</p>
+                        <p><strong>Mechanics:</strong> Enhances light levels to maximum. No level scaling.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:night_vision 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Hunger</td><td>hunger</td><td class="negative">Negative</td><td>17</td><td>17</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Increases hunger bar depletion rate.</p>
+                        <p><strong>Sources:</strong> Rotten Flesh, Pufferfish, Raw Chicken.</p>
+                        <p><strong>Mechanics:</strong> Drains 0.005 exhaustion per tick per level.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:hunger 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Weakness</td><td>weakness</td><td class="negative">Negative</td><td>18</td><td>18</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Reduces melee damage by 0.5 hearts per level.</p>
+                        <p><strong>Sources:</strong> Potion of Weakness.</p>
+                        <p><strong>Mechanics:</strong> Affects all melee attacks. Stacks additively.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:weakness 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Poison</td><td>poison</td><td class="negative">Negative</td><td>19</td><td>19</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Deals damage over time (0.5 hearts every 25 ticks at level 1).</p>
+                        <p><strong>Sources:</strong> Potion of Poison, Spider Eye, Cave Spider.</p>
+                        <p><strong>Mechanics:</strong> Cannot kill; stops at 0.5 hearts. Faster at higher levels.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:poison 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Wither</td><td>wither</td><td class="negative">Negative</td><td>20</td><td>20</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Deals damage over time and can kill.</p>
+                        <p><strong>Sources:</strong> Wither, Wither Skeleton, Wither Rose.</p>
+                        <p><strong>Mechanics:</strong> Deals 0.5 hearts every 40 ticks at level 1. Darkens health bar.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:wither 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Health Boost</td><td>health_boost</td><td class="positive">Positive</td><td>21</td><td>21</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Increases maximum health by 2 hearts per level.</p>
+                        <p><strong>Sources:</strong> Command-only in Java; Golden Apple in Bedrock.</p>
+                        <p><strong>Mechanics:</strong> Extra hearts remain after effect ends but don’t regenerate.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:health_boost 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Absorption</td><td>absorption</td><td class="positive">Positive</td><td>22</td><td>22</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Adds temporary health (2 hearts per level).</p>
+                        <p><strong>Sources:</strong> Golden Apple, Enchanted Golden Apple.</p>
+                        <p><strong>Mechanics:</strong> Golden hearts disappear after effect ends.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:absorption 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Saturation</td><td>saturation</td><td class="positive">Positive</td><td>23</td><td>23</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Replenishes hunger and saturation instantly.</p>
+                        <p><strong>Sources:</strong> Suspicious Stew (Blue Orchid, Dandelion).</p>
+                        <p><strong>Mechanics:</strong> Restores 1 hunger point per level per tick.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:saturation 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Glowing</td><td>glowing</td><td class="neutral">Neutral</td><td>24</td><td>24</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Outlines entities, visible through blocks.</p>
+                        <p><strong>Sources:</strong> Spectral Arrow, Bell (when rung).</p>
+                        <p><strong>Mechanics:</strong> Used for visibility in multiplayer or with commands.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:glowing 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Levitation</td><td>levitation</td><td class="negative">Negative</td><td>25</td><td>25</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Causes floating upward at 0.9 blocks/sec per level.</p>
+                        <p><strong>Sources:</strong> Shulker projectile.</p>
+                        <p><strong>Mechanics:</strong> Can lead to fall damage if effect ends mid-air.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:levitation 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Luck</td><td>luck</td><td class="positive">Positive</td><td>26</td><td>26</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Increases chances of better loot in fishing and loot tables.</p>
+                        <p><strong>Sources:</strong> Potion of Luck (Java only).</p>
+                        <p><strong>Mechanics:</strong> Adds +1 luck per level to loot calculations.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:luck 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Bad Luck</td><td>unluck</td><td class="negative">Negative</td><td>27</td><td>27</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Decreases chances of good loot.</p>
+                        <p><strong>Sources:</strong> Command-only.</p>
+                        <p><strong>Mechanics:</strong> Reduces luck by 1 per level in loot tables.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:unluck 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Slow Falling</td><td>slow_falling</td><td class="positive">Positive</td><td>28</td><td>28</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Reduces fall speed and eliminates fall damage.</p>
+                        <p><strong>Sources:</strong> Potion of Slow Falling, Phantom Membrane.</p>
+                        <p><strong>Mechanics:</strong> Slows descent to 0.6 blocks/sec. No level scaling.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:slow_falling 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Conduit Power</td><td>conduit_power</td><td class="positive">Positive</td><td>29</td><td>29</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Combines water breathing, night vision, and haste underwater.</p>
+                        <p><strong>Sources:</strong> Conduit (within 32-96 blocks).</p>
+                        <p><strong>Mechanics:</strong> Activates when near a conduit with prismarine structure.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:conduit_power 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Dolphin's Grace</td><td>dolphins_grace</td><td class="positive">Positive</td><td>30</td><td>30</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Increases swimming speed significantly.</p>
+                        <p><strong>Sources:</strong> Swimming near dolphins.</p>
+                        <p><strong>Mechanics:</strong> Reduces water friction, mimicking dolphin-like movement.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:dolphins_grace 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Bad Omen</td><td>bad_omen</td><td class="negative">Negative</td><td>31</td><td>31</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Triggers a raid when entering a village.</p>
+                        <p><strong>Sources:</strong> Killing a raid captain (Illager with banner).</p>
+                        <p><strong>Mechanics:</strong> Higher levels increase raid difficulty. Removed by drinking milk.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:bad_omen 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Hero of the Village</td><td>hero_of_the_village</td><td class="positive">Positive</td><td>32</td><td>32</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Grants villager trading discounts and gifts.</p>
+                        <p><strong>Sources:</strong> Defeating a raid.</p>
+                        <p><strong>Mechanics:</strong> Level 1 gives 30% discount, up to 50% at level 5.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:hero_of_the_village 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Darkness</td><td>darkness</td><td class="negative">Negative</td><td>33</td><td>33</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Reduces visibility with a pulsing fog effect.</p>
+                        <p><strong>Sources:</strong> Sculk Shrieker, Warden.</p>
+                        <p><strong>Mechanics:</strong> Simulates darkness, impairing vision even in light.</p>
+                        <p><strong>Example Command:</strong> <code>/effect give @p minecraft:darkness 30 1</code>.</p>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function searchTable() {
+            const input = document.getElementById("search").value.toLowerCase();
+            const table = document.getElementById("effectsTable");
+            const rows = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName("td");
+                let match = false;
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].textContent.toLowerCase().includes(input)) {
+                        match = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = match ? "" : "none";
+            }
+        }
+
+        function toggleDetails(element) {
+            const details = element.nextElementSibling;
+            if (details.style.display === "block") {
+                details.style.display = "none";
+                element.textContent = "Show Details";
+            } else {
+                details.style.display = "block";
+                element.textContent = "Hide Details";
+            }
+        }
+    </script>
+</body>
+</html>
